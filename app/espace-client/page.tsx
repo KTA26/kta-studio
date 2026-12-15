@@ -173,7 +173,7 @@ export default function EspaceClientPage() {
 
       <footer className="mx-auto mt-16 max-w-7xl border-t border-white/10 pt-8 text-center">
         <p className="text-sm text-gray-500">
-          © {new Date().getFullYear()} KTA STUDIO GROUPE DALOA. Tous droits réservés.
+          © 2026 KTA STUDIO GROUPE DALOA. Tous droits réservés.
         </p>
 
         <p className="mt-3 text-xs tracking-[4px] text-[#d6ad60]">

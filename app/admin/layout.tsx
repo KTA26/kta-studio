@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
+// Autorise les vérifications de connexion pendant le rendu.
+export const instant = false;
+
 export default async function AdminLayout({
   children,
 }: {
