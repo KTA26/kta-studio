@@ -1,0 +1,106 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+
+export default function ConnexionAdminPage() {
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [motDePasse, setMotDePasse] = useState("");
+  const [message, setMessage] = useState("");
+  const [chargement, setChargement] = useState(false);
+
+  async function handleConnexion(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setMessage("");
+    setChargement(true);
+
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password: motDePasse,
+    });
+
+    if (error) {
+      setMessage("Adresse e-mail ou mot de passe incorrect.");
+      setChargement(false);
+      return;
+    }
+
+    router.push("/admin");
+    router.refresh();
+  }
+
+  return (
+    <main className="min-h-screen flex items-center justify-center bg-[#050b18] px-4">
+      <div className="w-full max-w-md rounded-2xl border border-yellow-500/30 bg-[#0b1426] p-8 shadow-2xl">
+        <div className="mb-8 text-center">
+          <p className="mb-3 text-sm font-bold tracking-[0.3em] text-yellow-500">
+            KTA STUDIO GROUPE DALOA
+          </p>
+
+          <h1 className="text-3xl font-bold text-white">
+            Administration
+          </h1>
+
+          <p className="mt-3 text-sm text-gray-400">
+            Connectez-vous pour accéder à votre espace.
+          </p>
+        </div>
+
+        <form onSubmit={handleConnexion} className="space-y-5">
+          <div>
+            <label className="mb-2 block text-sm text-gray-300">
+              Adresse e-mail
+            </label>
+
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Votre adresse e-mail"
+              className="w-full rounded-lg border border-gray-700 bg-[#050b18] px-4 py-3 text-white outline-none focus:border-yellow-500"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm text-gray-300">
+              Mot de passe
+            </label>
+
+            <input
+              type="password"
+              required
+              value={motDePasse}
+              onChange={(e) => setMotDePasse(e.target.value)}
+              placeholder="Votre mot de passe"
+              className="w-full rounded-lg border border-gray-700 bg-[#050b18] px-4 py-3 text-white outline-none focus:border-yellow-500"
+            />
+          </div>
+
+          {message && (
+            <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
+              {message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={chargement}
+            className="w-full rounded-lg bg-yellow-500 py-3 font-bold text-black transition hover:bg-yellow-400 disabled:opacity-50"
+          >
+            {chargement ? "Connexion..." : "Se connecter"}
+          </button>
+        </form>
+
+        <p className="mt-8 text-center text-xs text-gray-500">
+          KTA STUDIO • Espace réservé à l'administration
+        </p>
+      </div>
+    </main>
+  );
+}
