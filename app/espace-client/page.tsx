@@ -1,12 +1,30 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+
+type Media = {
+  id: number;
+  titre: string;
+  categorie: string;
+  nom_fichier: string;
+  type_fichier: string;
+  taille: number;
+  url: string | null;
+  downloadUrl: string | null;
+};
 
 export default function EspaceClientPage() {
   const [code, setCode] = useState("");
   const [message, setMessage] = useState("");
+  const [chargement, setChargement] = useState(false);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  const [client, setClient] = useState("");
+  const [evenement, setEvenement] = useState("");
+  const [dateExpiration, setDateExpiration] = useState("");
+  const [medias, setMedias] = useState<Media[]>([]);
+  const [connecte, setConnecte] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!code.trim()) {
@@ -14,172 +32,239 @@ export default function EspaceClientPage() {
       return;
     }
 
-    setMessage(
-      "Votre code a été saisi. La vérification sécurisée sera disponible après la configuration de notre plateforme."
-    );
+    setChargement(true);
+    setMessage("");
+    setMedias([]);
+    setConnecte(false);
+
+    try {
+      const response = await fetch("/api/espace-client", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        cache: "no-store",
+        body: JSON.stringify({ code }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setMessage(data.error || "Accès refusé.");
+        return;
+      }
+
+      setClient(data.client);
+      setEvenement(data.evenement);
+      setDateExpiration(data.dateExpiration);
+      setMedias(data.medias || []);
+      setConnecte(true);
+      setMessage("");
+    } catch {
+      setMessage("Impossible de contacter le serveur. Réessayez.");
+    } finally {
+      setChargement(false);
+    }
+  }
+
+  function fermerSession() {
+    setConnecte(false);
+    setCode("");
+    setClient("");
+    setEvenement("");
+    setMedias([]);
+    setDateExpiration("");
+    setMessage("");
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080b12] px-6 py-20 text-white">
-      <div className="mx-auto grid min-h-[650px] max-w-7xl items-center gap-12 lg:grid-cols-2">
+    <main className="min-h-screen bg-[#080b12] px-5 py-12 text-white">
+      <div className="mx-auto max-w-6xl">
 
-        {/* Présentation */}
-        <section className="relative">
-          <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#d6ad60]/10 blur-[100px]" />
+        {!connecte ? (
+          <section className="mx-auto mt-12 max-w-lg rounded-2xl border border-[#d6ad60]/30 bg-[#101522] p-8 shadow-2xl">
 
-          <div className="relative">
-            <p className="mb-6 text-sm font-bold uppercase tracking-[5px] text-[#d6ad60]">
-              Bienvenue chez KTA STUDIO
-            </p>
-
-            <h1 className="text-5xl font-black leading-tight md:text-7xl">
-              Votre espace
-              <span className="block text-[#d6ad60]">personnel.</span>
-            </h1>
-
-            <p className="mt-8 max-w-xl text-lg leading-8 text-gray-400">
-              Retrouvez vos souvenirs, vos photographies et vos vidéos
-              réalisées par KTA STUDIO GROUPE DALOA dans un espace privé.
-            </p>
-
-            <div className="mt-12 space-y-7">
-              <div className="flex items-start gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#d6ad60]/30 bg-[#d6ad60]/10 text-2xl">
-                  🔐
-                </div>
-
-                <div>
-                  <h3 className="font-bold">Accès personnel</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-400">
-                    Un code personnel pour accéder à votre espace privé.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#d6ad60]/30 bg-[#d6ad60]/10 text-2xl">
-                  📸
-                </div>
-
-                <div>
-                  <h3 className="font-bold">Vos souvenirs</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-400">
-                    Consultez vos photographies et vos vidéos.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#d6ad60]/30 bg-[#d6ad60]/10 text-2xl">
-                  ⬇️
-                </div>
-
-                <div>
-                  <h3 className="font-bold">Téléchargement</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-400">
-                    Téléchargez vos fichiers lorsque votre accès sera activé.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Formulaire de connexion */}
-        <section className="relative">
-          <div className="absolute inset-0 rounded-3xl bg-[#d6ad60]/5 blur-3xl" />
-
-          <div className="relative rounded-3xl border border-white/10 bg-[#111724] p-8 shadow-2xl md:p-12">
-            <div className="text-center">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl border border-[#d6ad60]/40 bg-[#d6ad60]/10 text-4xl">
-                🔐
-              </div>
-
-              <p className="mt-8 text-xs font-bold uppercase tracking-[5px] text-[#d6ad60]">
-                Accès sécurisé
+            <div className="mb-8 text-center">
+              <p className="mb-3 text-sm font-semibold tracking-[5px] text-[#d6ad60]">
+                KTA STUDIO
               </p>
 
-              <h2 className="mt-4 text-3xl font-black">
-                Espace Client
-              </h2>
+              <h1 className="text-3xl font-bold">
+                ESPACE CLIENT
+              </h1>
 
-              <p className="mt-5 leading-7 text-gray-400">
-                Saisissez le code personnel qui vous a été communiqué par
-                notre équipe.
+              <p className="mt-3 text-gray-400">
+                Retrouvez vos photos et vidéos en toute confidentialité.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-10">
-              <label
-                htmlFor="code"
-                className="mb-3 block text-sm font-semibold"
-              >
-                Votre code d'accès
-              </label>
+            <form onSubmit={handleSubmit} className="space-y-5">
 
-              <input
-                id="code"
-                type="text"
-                value={code}
-                onChange={(e) => {
-                  setCode(e.target.value.toUpperCase());
-                  setMessage("");
-                }}
-                placeholder="KTA-XXXX-XXXX"
-                autoComplete="off"
-                className="w-full rounded-xl border border-white/10 bg-[#080b12] px-5 py-5 text-center text-lg font-bold tracking-widest text-white outline-none transition placeholder:text-gray-600 focus:border-[#d6ad60]"
-              />
+              <div>
+                <label className="mb-2 block text-sm text-gray-300">
+                  Votre code d'accès
+                </label>
 
-              <button
-                type="submit"
-                className="mt-6 w-full rounded-xl bg-[#d6ad60] px-6 py-5 font-bold text-black transition duration-300 hover:bg-[#efca83] hover:shadow-lg hover:shadow-[#d6ad60]/10"
-              >
-                Accéder à mes fichiers →
-              </button>
+                <input
+                  type="text"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.toUpperCase())}
+                  placeholder="Exemple : KTA-123456"
+                  className="w-full rounded-lg border border-gray-700 bg-[#080b12] px-4 py-4 text-white outline-none focus:border-[#d6ad60]"
+                />
+              </div>
 
               {message && (
-                <p
-                  role="status"
-                  className="mt-5 rounded-xl border border-[#d6ad60]/30 bg-[#d6ad60]/10 p-4 text-center text-sm leading-6 text-[#efca83]"
-                >
+                <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
                   {message}
                 </p>
               )}
+
+              <button
+                type="submit"
+                disabled={chargement}
+                className="w-full rounded-lg bg-[#d6ad60] px-5 py-4 font-bold text-black transition hover:bg-[#e8c783] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {chargement ? "Vérification..." : "ACCÉDER À MES MÉDIAS"}
+              </button>
+
             </form>
 
-            <div className="mt-10 border-t border-white/10 pt-7 text-center">
-              <p className="text-sm text-gray-400">
-                Vous n'avez pas encore reçu votre code ?
-              </p>
+            <p className="mt-6 text-center text-xs text-gray-500">
+              Accès réservé aux clients de KTA STUDIO GROUPE DALOA.
+            </p>
 
-              <a
-                href="https://wa.me/2250556916692"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-block font-bold text-[#d6ad60] transition hover:text-white"
+          </section>
+        ) : (
+
+          <section>
+
+            <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-gray-800 pb-6">
+
+              <div>
+                <p className="text-sm tracking-widest text-[#d6ad60]">
+                  KTA STUDIO GROUPE DALOA
+                </p>
+
+                <h1 className="mt-2 text-3xl font-bold">
+                  Bonjour {client}
+                </h1>
+
+                <p className="mt-2 text-gray-400">
+                  Événement : {evenement}
+                </p>
+
+                <p className="mt-1 text-sm text-gray-500">
+                  Expiration :{" "}
+                  {new Date(dateExpiration).toLocaleDateString("fr-FR")}
+                </p>
+              </div>
+
+              <button
+                onClick={fermerSession}
+                className="rounded-lg border border-[#d6ad60] px-5 py-3 text-sm text-[#d6ad60] transition hover:bg-[#d6ad60] hover:text-black"
               >
-                Contacter notre équipe →
-              </a>
+                Fermer ma session
+              </button>
+
             </div>
 
-            <div className="mt-8 text-center">
-              <span className="text-xs tracking-[3px] text-gray-600">
-                KTA STUDIO • ESPACE PRIVÉ
-              </span>
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold">
+                Mes photos et vidéos
+              </h2>
+
+              <p className="mt-2 text-gray-400">
+                Retrouvez ici les fichiers de votre événement.
+              </p>
             </div>
-          </div>
-        </section>
+
+            {medias.length === 0 ? (
+
+              <div className="rounded-xl border border-gray-800 bg-[#101522] p-10 text-center">
+                <p className="text-lg text-gray-300">
+                  Aucun média disponible pour le moment.
+                </p>
+              </div>
+
+            ) : (
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                {medias.map((media) => (
+
+                  <article
+                    key={media.id}
+                    className="overflow-hidden rounded-xl border border-gray-800 bg-[#101522]"
+                  >
+
+                    <div className="aspect-video bg-black">
+
+                      {media.url && media.type_fichier.startsWith("image/") ? (
+
+                        <img
+                          src={media.url}
+                          alt={media.titre}
+                          className="h-full w-full object-cover"
+                        />
+
+                      ) : media.url && media.type_fichier.startsWith("video/") ? (
+
+                        <video
+                          src={media.url}
+                          controls
+                          preload="metadata"
+                          className="h-full w-full object-contain"
+                        />
+
+                      ) : (
+
+                        <div className="flex h-full items-center justify-center text-gray-500">
+                          Aperçu indisponible
+                        </div>
+
+                      )}
+
+                    </div>
+
+                    <div className="p-5">
+
+                      <h3 className="font-bold">
+                        {media.titre}
+                      </h3>
+
+                      <p className="mt-1 text-sm text-gray-400">
+                        {media.categorie}
+                      </p>
+
+                      <p className="mt-2 truncate text-xs text-gray-500">
+                        {media.nom_fichier}
+                      </p>
+
+                      {media.downloadUrl && (
+                        <a
+                          href={media.downloadUrl}
+                          className="mt-5 block rounded-lg bg-[#d6ad60] px-4 py-3 text-center text-sm font-bold text-black transition hover:bg-[#e8c783]"
+                        >
+                          Télécharger l'original
+                        </a>
+                      )}
+
+                    </div>
+
+                  </article>
+
+                ))}
+
+              </div>
+
+            )}
+
+          </section>
+
+        )}
+
       </div>
-
-      <footer className="mx-auto mt-16 max-w-7xl border-t border-white/10 pt-8 text-center">
-        <p className="text-sm text-gray-500">
-          © 2026 KTA STUDIO GROUPE DALOA. Tous droits réservés.
-        </p>
-
-        <p className="mt-3 text-xs tracking-[4px] text-[#d6ad60]">
-          CAPTURER • COMMUNIQUER • CODER
-        </p>
-      </footer>
     </main>
   );
 }

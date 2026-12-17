@@ -26,9 +26,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <div className="kta-site-background" aria-hidden="true" />
         <Header />
-        {children}
+        <main className="kta-site-content">{children}</main>
       </body>
     </html>
   );

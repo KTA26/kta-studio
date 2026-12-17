@@ -1,182 +1,208 @@
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
-const projets = [
+const statistiques = [
+  { titre: "Clients", valeur: "00", icone: "👥" },
+  { titre: "Événements", valeur: "00", icone: "🎬" },
+  { titre: "Projets", valeur: "00", icone: "📁" },
+  { titre: "Codes actifs", valeur: "00", icone: "🔐" },
+];
+
+const modules = [
   {
+    titre: "Gestion des clients",
+    description: "Ajouter, consulter et gérer les clients du studio.",
+    icone: "👥",
+    lien: "/admin/clients",
     numero: "01",
-    titre: "Projets audiovisuels",
-    description:
-      "Création de vidéos, documentaires, reportages et productions audiovisuelles.",
-    image:
-      "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85",
-    categorie: "AUDIOVISUEL",
   },
   {
+    titre: "Gestion des événements",
+    description: "Créer et organiser les événements photographiques et vidéo.",
+    icone: "📸",
+    lien: "/admin/evenements",
     numero: "02",
-    titre: "Projets photographiques",
-    description:
-      "Photographie professionnelle, portraits, événements et séances photo.",
-    image:
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
-    categorie: "PHOTOGRAPHIE",
   },
   {
+    titre: "Médiathèque",
+    description: "Organiser les photos et vidéos des différentes prestations.",
+    icone: "🎞️",
+    lien: "/admin/medias",
     numero: "03",
-    titre: "Projets numériques",
-    description:
-      "Création de sites web, applications et solutions informatiques.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85",
-    categorie: "TECHNOLOGIE",
   },
   {
+    titre: "Codes d'accès",
+    description: "Créer et gérer les accès privés des clients.",
+    icone: "🔐",
+    lien: "/admin/codes",
     numero: "04",
-    titre: "Projets de communication",
-    description:
-      "Identité visuelle, stratégie digitale et accompagnement des organisations.",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85",
-    categorie: "COMMUNICATION",
   },
 ];
 
-export default function ProjetsPage() {
+export default function AdminPage() {
   return (
-    <main className="min-h-screen bg-[#080b12] text-white">
-      {/* Présentation */}
-      <section className="relative overflow-hidden px-6 py-28 md:py-36">
-        <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-[#d6ad60]/10 blur-[120px]" />
+    <main className="kta-background min-h-screen !bg-transparent overflow-hidden px-5 py-12 text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
 
-        <div className="relative mx-auto max-w-7xl">
-          <p className="mb-6 text-sm font-bold uppercase tracking-[5px] text-[#d6ad60]">
-            Notre vision en action
-          </p>
+        <Reveal>
+          <div className="relative mb-12 overflow-hidden rounded-3xl border border-[#d6ad60]/30 bg-[#08152b]/65 p-8 shadow-2xl backdrop-blur-md md:p-12">
 
-          <h1 className="max-w-4xl text-5xl font-black leading-tight md:text-7xl">
-            Des idées qui deviennent
-            <span className="block text-[#d6ad60]">des projets.</span>
-          </h1>
+            <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#d6ad60]/10 blur-[100px]" />
+            <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-blue-500/10 blur-[100px]" />
 
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-400">
-            Chaque projet est une nouvelle occasion de créer, d'innover et de
-            mettre notre savoir-faire au service de vos ambitions.
-          </p>
+            <div className="relative flex flex-wrap items-center justify-between gap-8">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[5px] text-[#d6ad60]">
+                  KTA STUDIO GROUPE DALOA
+                </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="#nos-projets"
-              className="rounded-full bg-[#d6ad60] px-8 py-4 font-bold text-black transition hover:bg-[#efca83]"
-            >
-              Découvrir nos domaines
-            </a>
-
-            <a
-              href="/contact"
-              className="rounded-full border border-white/20 px-8 py-4 font-bold transition hover:border-[#d6ad60] hover:text-[#d6ad60]"
-            >
-              Nous contacter
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Les projets */}
-      <section id="nos-projets" className="bg-[#0d111b] px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-14">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[4px] text-[#d6ad60]">
-              Nos domaines d'intervention
-            </p>
-
-            <h2 className="text-3xl font-black md:text-5xl">
-              Nos domaines de <span className="text-[#d6ad60]">projets.</span>
-            </h2>
-
-            <p className="mt-5 max-w-2xl leading-8 text-gray-400">
-              Découvrez les différents domaines dans lesquels nous mettons
-              notre créativité et notre expertise à votre service.
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2">
-            {projets.map((projet) => (
-              <article
-                key={projet.numero}
-                className="group overflow-hidden rounded-2xl border border-white/10 bg-[#111724] transition duration-500 hover:-translate-y-2 hover:border-[#d6ad60]/60"
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={projet.image}
-                    alt={projet.titre}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080b12] via-black/20 to-transparent" />
-
-                  <span className="absolute left-6 top-6 rounded-full border border-[#d6ad60]/50 bg-black/50 px-4 py-2 text-xs font-bold tracking-widest text-[#d6ad60]">
-                    {projet.categorie}
+                <h1 className="mt-5 text-4xl font-black md:text-6xl">
+                  Tableau de bord
+                  <span className="kta-shine mt-2 block">
+                    Administration.
                   </span>
+                </h1>
 
-                  <span className="absolute bottom-5 right-6 text-5xl font-black text-white/40">
-                    {projet.numero}
+                <p className="mt-5 max-w-xl leading-8 text-gray-300">
+                  Bienvenue dans votre espace de gestion. Pilotez les activités,
+                  les clients et les ressources de votre studio depuis un seul
+                  espace.
+                </p>
+
+                <div className="mt-7 flex items-center gap-3">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
+                  <span className="text-xs font-bold uppercase tracking-[3px] text-gray-300">
+                    Espace administration
                   </span>
                 </div>
+              </div>
 
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold transition group-hover:text-[#d6ad60]">
-                    {projet.titre}
-                  </h3>
+              <Link
+                href="/"
+                className="kta-button rounded-full border border-[#d6ad60]/50 bg-black/20 px-7 py-4 text-sm font-bold text-[#d6ad60] transition hover:bg-[#d6ad60] hover:text-black"
+              >
+                ← Retour au site
+              </Link>
+            </div>
+          </div>
+        </Reveal>
 
-                  <p className="mt-4 leading-8 text-gray-400">
-                    {projet.description}
+        <section>
+          <Reveal>
+            <div className="mb-7">
+              <p className="text-xs font-bold uppercase tracking-[4px] text-[#d6ad60]">
+                Vue d'ensemble
+              </p>
+
+              <h2 className="mt-3 text-2xl font-black md:text-3xl">
+                Activité du studio
+              </h2>
+
+              <p className="mt-2 text-gray-300">
+                Retrouvez ici les principaux indicateurs de votre activité.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {statistiques.map((stat, index) => (
+              <Reveal key={stat.titre} delay={index * 100}>
+                <article className="kta-card group relative h-full overflow-hidden rounded-2xl border border-white/15 bg-[#08152b]/65 p-6 backdrop-blur-md transition duration-500 hover:-translate-y-2 hover:border-[#d6ad60]/60 hover:shadow-xl hover:shadow-[#d6ad60]/10">
+
+                  <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#d6ad60]/5 blur-2xl transition group-hover:bg-[#d6ad60]/15" />
+
+                  <div className="relative flex items-center justify-between">
+                    <p className="text-sm font-medium text-gray-300">
+                      {stat.titre}
+                    </p>
+                    <span className="text-3xl transition duration-500 group-hover:scale-125">
+                      {stat.icone}
+                    </span>
+                  </div>
+
+                  <p className="relative mt-7 text-5xl font-black text-[#d6ad60] gold-glow">
+                    {stat.valeur}
                   </p>
 
-                  <div className="mt-7 h-1 w-16 bg-[#d6ad60] transition-all duration-500 group-hover:w-28" />
-                </div>
-              </article>
+                  <div className="mt-6 h-1 w-12 rounded-full bg-[#d6ad60] transition-all duration-700 group-hover:w-full" />
+                </article>
+              </Reveal>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Notre engagement */}
-      <section className="px-6 py-24">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#d6ad60]/20 bg-gradient-to-br from-[#151c2a] to-[#0d111b] p-10 text-center md:p-16">
-          <p className="mb-5 text-sm font-bold uppercase tracking-[4px] text-[#d6ad60]">
-            Ensemble, allons plus loin
-          </p>
+        <section className="mt-16">
+          <Reveal>
+            <div className="mb-8">
+              <p className="text-xs font-bold uppercase tracking-[4px] text-[#d6ad60]">
+                Centre de contrôle
+              </p>
 
-          <h2 className="text-3xl font-black md:text-5xl">
-            Vous avez une idée ?
-            <span className="mt-2 block text-[#d6ad60]">
-              Donnons-lui vie.
-            </span>
-          </h2>
+              <h2 className="mt-3 text-3xl font-black md:text-4xl">
+                Gestion du studio
+              </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-gray-400">
-            Vous avez un projet audiovisuel, photographique, numérique ou de
-            communication ? Notre équipe est prête à vous accompagner.
-          </p>
+              <p className="mt-3 max-w-2xl leading-8 text-gray-300">
+                Accédez rapidement aux différents outils pour administrer
+                KTA STUDIO GROUPE DALOA.
+              </p>
+            </div>
+          </Reveal>
 
-          <a
-            href="https://wa.me/2250556916692"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-9 inline-block rounded-full bg-[#d6ad60] px-9 py-4 font-bold text-black transition hover:bg-[#efca83]"
-          >
-            Présenter mon projet →
-          </a>
-        </div>
-      </section>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {modules.map((module, index) => (
+              <Reveal key={module.titre} delay={index * 120}>
+                <Link
+                  href={module.lien}
+                  className="kta-card group relative block h-full overflow-hidden rounded-3xl border border-white/15 bg-[#08152b]/70 p-8 backdrop-blur-md transition duration-500 hover:-translate-y-2 hover:border-[#d6ad60]/60 hover:shadow-2xl hover:shadow-[#d6ad60]/10 md:p-10"
+                >
+                  <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-blue-500/5 blur-[80px] transition duration-700 group-hover:bg-[#d6ad60]/10" />
 
-      {/* Pied de page */}
-      <footer className="border-t border-white/10 px-6 py-10 text-center">
-        <p className="text-sm text-gray-500">
-          © 2026 KTA STUDIO GROUPE DALOA. Tous droits réservés.
-        </p>
+                  <div className="relative flex items-start justify-between">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#d6ad60]/30 bg-[#d6ad60]/10 text-3xl transition duration-500 group-hover:rotate-6 group-hover:scale-110">
+                      {module.icone}
+                    </div>
 
-        <p className="mt-3 text-xs tracking-[4px] text-[#d6ad60]">
-          CAPTURER • COMMUNIQUER • CODER
-        </p>
-      </footer>
+                    <span className="text-4xl font-black text-white/20 transition duration-500 group-hover:text-[#d6ad60]/50">
+                      {module.numero}
+                    </span>
+                  </div>
+
+                  <div className="relative">
+                    <h3 className="mt-8 text-2xl font-black transition duration-300 group-hover:text-[#d6ad60]">
+                      {module.titre}
+                    </h3>
+
+                    <p className="mt-4 max-w-md leading-8 text-gray-300">
+                      {module.description}
+                    </p>
+
+                    <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#d6ad60]/40 px-6 py-3 text-sm font-bold text-[#d6ad60] transition duration-300 group-hover:bg-[#d6ad60] group-hover:text-black">
+                      Ouvrir le module
+                      <span className="transition-transform duration-300 group-hover:translate-x-2">
+                        →
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <Reveal>
+          <footer className="mt-16 border-t border-[#d6ad60]/30 py-8 text-center">
+            <p className="text-sm text-gray-300">
+              © 2026 KTA STUDIO GROUPE DALOA — Administration
+            </p>
+
+            <p className="mt-4 text-xs font-bold tracking-[4px] text-[#d6ad60] gold-glow">
+              CAPTURER • COMMUNIQUER • CODER
+            </p>
+          </footer>
+        </Reveal>
+
+      </div>
     </main>
   );
 }

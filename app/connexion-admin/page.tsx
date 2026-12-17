@@ -34,20 +34,49 @@ export default function ConnexionAdminPage() {
     router.refresh();
   }
 
+  async function handleMotDePasseOublie() {
+    setMessage("");
+
+    if (!email.trim()) {
+      setMessage("Saisis ton adresse e-mail avant de demander la réinitialisation.");
+      return;
+    }
+
+    setChargement(true);
+
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+
+    setChargement(false);
+
+    if (error) {
+      setMessage("Erreur : " + error.message);
+      return;
+    }
+
+    setMessage(
+      "Un lien de réinitialisation a été envoyé. Consulte ta boîte e-mail."
+    );
+  }
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#050b18] px-4">
-      <div className="w-full max-w-md rounded-2xl border border-yellow-500/30 bg-[#0b1426] p-8 shadow-2xl">
+    <main className="flex min-h-screen items-center justify-center px-4 py-12 text-white">
+      <div className="w-full max-w-md rounded-2xl border border-[#d6ad60]/30 bg-[#0b1426]/90 p-8 shadow-2xl backdrop-blur-xl">
+
         <div className="mb-8 text-center">
-          <p className="mb-3 text-sm font-bold tracking-[0.3em] text-yellow-500">
+          <p className="mb-3 text-sm font-bold tracking-[0.3em] text-[#d6ad60]">
             KTA STUDIO GROUPE DALOA
           </p>
 
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-bold">
             Administration
           </h1>
 
           <p className="mt-3 text-sm text-gray-400">
-            Connectez-vous pour accéder à votre espace.
+            Connecte-toi pour accéder à ton espace.
           </p>
         </div>
 
@@ -62,8 +91,8 @@ export default function ConnexionAdminPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Votre adresse e-mail"
-              className="w-full rounded-lg border border-gray-700 bg-[#050b18] px-4 py-3 text-white outline-none focus:border-yellow-500"
+              placeholder="Ton adresse e-mail"
+              className="w-full rounded-lg border border-gray-700 bg-[#050b18] px-4 py-3 text-white outline-none focus:border-[#d6ad60]"
             />
           </div>
 
@@ -77,13 +106,24 @@ export default function ConnexionAdminPage() {
               required
               value={motDePasse}
               onChange={(e) => setMotDePasse(e.target.value)}
-              placeholder="Votre mot de passe"
-              className="w-full rounded-lg border border-gray-700 bg-[#050b18] px-4 py-3 text-white outline-none focus:border-yellow-500"
+              placeholder="Ton mot de passe"
+              className="w-full rounded-lg border border-gray-700 bg-[#050b18] px-4 py-3 text-white outline-none focus:border-[#d6ad60]"
             />
           </div>
 
+          <div className="text-right">
+            <button
+              type="button"
+              onClick={handleMotDePasseOublie}
+              disabled={chargement}
+              className="text-sm font-semibold text-[#d6ad60] transition hover:text-[#f4d797] disabled:opacity-50"
+            >
+              Mot de passe oublié ?
+            </button>
+          </div>
+
           {message && (
-            <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
+            <p className="rounded-lg border border-[#d6ad60]/20 bg-black/30 p-3 text-sm text-[#f4d797]">
               {message}
             </p>
           )}
@@ -91,15 +131,16 @@ export default function ConnexionAdminPage() {
           <button
             type="submit"
             disabled={chargement}
-            className="w-full rounded-lg bg-yellow-500 py-3 font-bold text-black transition hover:bg-yellow-400 disabled:opacity-50"
+            className="w-full rounded-lg bg-[#d6ad60] py-3 font-bold text-black transition hover:bg-[#f4d797] disabled:opacity-50"
           >
-            {chargement ? "Connexion..." : "Se connecter"}
+            {chargement ? "Patiente..." : "Se connecter"}
           </button>
         </form>
 
         <p className="mt-8 text-center text-xs text-gray-500">
           KTA STUDIO • Espace réservé à l'administration
         </p>
+
       </div>
     </main>
   );

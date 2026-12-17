@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080b12;
+  --foreground: #f5f2eb;
+  --gold: #d6ad60;
+  --gold-light: #f4d797;
+  --navy: #080b12;
+  --surface: #101725;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 @theme inline {
@@ -12,15 +18,283 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background: #080b12;
 }
 
 body {
-  background: var(--background);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  margin: 0;
+  background: transparent !important;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* FOND IMAGE GLOBAL SUR TOUTES LES PAGES */
+
+.kta-site-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #080b12;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(3, 7, 20, 0.25),
+      rgba(3, 7, 20, 0.40)
+    ),
+    url("/fond-kta-studio.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.kta-site-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* SELECTION DOREE */
+
+::selection {
+  background: var(--gold);
+  color: #080b12;
+}
+
+/* BARRE DE DEFILEMENT */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #f4d797,
+    #d6ad60,
+    #80602e
+  );
+  border-radius: 20px;
+}
+
+/* LIENS */
+
+a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* IMAGES */
+
+img {
+  max-width: 100%;
+}
+
+/* EFFET LUMINEUX DORE */
+
+.gold-glow {
+  text-shadow:
+    0 0 10px rgba(214, 173, 96, 0.35),
+    0 0 30px rgba(214, 173, 96, 0.15);
+}
+
+/* ANIMATION D'APPARITION */
+
+@keyframes kta-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kta-fade-up {
+  animation: kta-fade-up 0.9s ease both;
+}
+
+/* APPARITION PROGRESSIVE */
+
+@keyframes kta-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.kta-fade-in {
+  animation: kta-fade-in 1.2s ease both;
+}
+
+/* EFFET DE FLOTTEMENT */
+
+@keyframes kta-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.kta-float {
+  animation: kta-float 4s ease-in-out infinite;
+}
+
+/* REFLET DORE */
+
+@keyframes kta-shine {
+  from {
+    background-position: 200% center;
+  }
+
+  to {
+    background-position: -200% center;
+  }
+}
+
+.kta-shine {
+  background: linear-gradient(
+    90deg,
+    #a77b36,
+    #f8e2aa,
+    #d6ad60,
+    #a77b36
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: kta-shine 5s linear infinite;
+}
+
+/* ANIMATION DE ZOOM */
+
+.kta-zoom {
+  overflow: hidden;
+}
+
+.kta-zoom img {
+  transition: transform 0.8s ease;
+}
+
+.kta-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* CARTES INTERACTIVES */
+
+.kta-card {
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.kta-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(214, 173, 96, 0.65);
+  box-shadow: 0 15px 45px rgba(214, 173, 96, 0.12);
+}
+
+/* BOUTONS */
+
+.kta-button {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.kta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(214, 173, 96, 0.25);
+}
+
+/* FOND LUMINEUX */
+
+.kta-background {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(214, 173, 96, 0.09),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(20, 65, 110, 0.16),
+      transparent 40%
+    ),
+    transparent;
+}
+
+/* ANIMATION DE ROTATION */
+
+@keyframes kta-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kta-rotate {
+  animation: kta-rotate 20s linear infinite;
+}
+
+/* ANIMATIONS REPETITIVES AU DEFILEMENT */
+
+.kta-reveal {
+  opacity: 0;
+  transform: translateY(45px) scale(0.98);
+  filter: blur(5px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    filter 0.8s ease;
+}
+
+.kta-reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* ACCESSIBILITE : REDUCTION DES ANIMATIONS */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
